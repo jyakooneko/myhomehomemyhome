@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>カド(を立てる)松 - myhomehomemyhome</title>
+    <link href="https://jyakooneko.github.io/myhomehomemyhome/style.css?v=1" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com">
+    <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@300;400&display=swap" rel="stylesheet">
+    <style>
+      body {
+        font-family: "Zen Kaku Gothic New", sans-serif;
+        text-align: center;
+        margin-top: 100px;
+        overflow-x: hidden;
+        transition: background 1.5s;
+      }
+      h1 { margin-bottom: 40px; }
+      button {
+        margin-top: 40px;
+        font-size: 24px;
+        padding: 10px 30px;
+        cursor: pointer;
+      }
+      #kado svg { width: 240px; max-width: 70vw; height: auto; }
+      #line {
+        min-height: 3em;
+        margin-top: 30px;
+        padding: 0 16px;
+        font-size: 32px;
+        font-weight: bold;
+      }
+    </style>
+  </head>
+  <body class="zen-kaku-gothic-new-light">
+    <div class="contents">
+      <h4>カド(を立てる)松</h4>
+    </div>
+    <div id="kado"><svg viewBox="0 0 100 120" aria-hidden="true">
+<path fill="#1f6b3a" d="M28 80 4 62l24 6L10 45l24 18zM72 80l24-18-24 6 18-23-24 18z"/>
+<path fill="#4c9a4a" d="M22 80V42l16-8v46zM62 80V28l16-8v60zM42 80V16l16-10v74z"/>
+<path fill="#d9ecb8" d="M22 42l16-8-4 10zM42 16 58 6l-4 12zM62 28l16-8-4 11z"/>
+<circle cx="30" cy="76" r="7" fill="#c00"/><circle cx="42" cy="79" r="5" fill="#c00"/>
+<path fill="#d8b26a" d="M20 80h60l-6 36H26z"/>
+<path stroke="#8a5a20" stroke-width="4" fill="none" d="M22 90h56M24 104h52"/>
+</svg></div>
+    <div id="line" aria-live="polite"></div>
+    <div>
+      <button id="talk">話す</button>
+    </div>
+    <script>
+      const lines = [
+        "間違ってるって前にも言ったよな",
+        "普通ならわかることだろ",
+        "いつまで同じことやってんだよ",
+        "こっちの都合も考えろや",
+        "前例ないからできませ〜ん笑",
+        "それ自分で考えたん？"
+      ];
+      let last = -1;
+      document.getElementById("talk").addEventListener("click", () => {
+        let next;
+        do {
+          next = Math.floor(Math.random() * lines.length);
+        } while (next === last);
+        last = next;
+        document.getElementById("line").textContent = lines[next];
+      });
+    </script>
+  </body>
+</html>
